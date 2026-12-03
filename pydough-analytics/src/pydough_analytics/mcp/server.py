@@ -50,9 +50,16 @@ def _write_temp_file(suffix: str, text: str) -> Path:
 def _extract_graph(metadata: Any, graph_name: str) -> Dict[str, Any]:
     """Pick the requested graph (by name) from a metadata list/dict."""
     graphs = [metadata] if isinstance(metadata, dict) else list(metadata)
-    # 1) match by name
+    # 1) match by name (exact, then case-insensitive)
     for g in graphs:
         if isinstance(g, dict) and g.get("name") == graph_name:
+            return g
+    for g in graphs:
+        if (
+            isinstance(g, dict)
+            and isinstance(g.get("name"), str)
+            and g.get("name").lower() == graph_name.lower()
+        ):
             return g
     # 2) fallback: first dict entry
     for g in graphs:

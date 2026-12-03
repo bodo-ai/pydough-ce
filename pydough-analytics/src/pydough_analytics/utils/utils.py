@@ -93,6 +93,14 @@ def execute_code_and_extract_result(
         metadata: list = load_json(kg_path)
         graph: dict | None = next(
             (graph for graph in metadata if graph.get("name") == db_name), None
+        ) or next(
+            (
+                graph
+                for graph in metadata
+                if isinstance(graph.get("name"), str)
+                and graph.get("name").lower() == db_name.lower()
+            ),
+            None,
         )
         if not graph:
             raise ValueError(
