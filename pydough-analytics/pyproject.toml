@@ -62,11 +62,9 @@ mcp = [
   "fastmcp>=0.4.0"
 ]
 bodosql = [
-  "bodo>=2026.5",
-  "bodosql>=2026.5"
-]
-iceberg = [
-  "pyiceberg<0.11"
+  "bodo>=2026.11",
+  "bodosql>=2026.11",
+  "pyiceberg>=0.12"
 ]
 
 [project.urls]
