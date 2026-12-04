@@ -141,7 +141,7 @@ def generate_additional_definitions_section(markdown: list[str], graph: GraphMet
             markdown.append("## Additional Definitions")
             for i, definition in enumerate(additional_defs, start=1):
                 markdown.append(f"- **Definition {i}**: {definition}")
-            markdown.append("") 
+            markdown.append("")
         return markdown
     except Exception as e:
         raise Exception(f"Error processing additional definitions: {e}")
@@ -199,7 +199,7 @@ def generate_markdown_from_metadata(graph: GraphMetadata):
     try:
         # Ensure we have a GraphMetadata object (wrap dict if needed)
         graph = _ensure_graph_object(graph)
-    
+
         markdown_output: list[str] = []
 
         markdown_output.append(f"# Metadata Overview: {graph.name} (Graph Name)")
@@ -208,6 +208,8 @@ def generate_markdown_from_metadata(graph: GraphMetadata):
         markdown_output = generate_collections_and_subcollections(markdown_output, graph)
         markdown_output.append("")
         markdown_output = generate_functions_section(markdown_output, graph)
+        markdown_output.append("")
+        markdown_output = generate_additional_definitions_section(markdown_output, graph)
 
         return "\n".join(markdown_output)
     except Exception as e:
