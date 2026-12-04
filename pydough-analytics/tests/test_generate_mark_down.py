@@ -209,8 +209,8 @@ def test_generate_collections_and_subcollections_exception_wrapped(mocker):
     "additional,expected_snippet",
     [
         (["Revenue = price - cost"], "- **Definition 1**: Revenue = price - cost"),
-        ([], None), 
-        (None, None),  
+        ([], None),
+        (None, None),
     ],
     ids=["one_definition", "empty_list", "none_missing"],
 )
@@ -348,6 +348,7 @@ def test_generate_markdown_from_metadata_integration_minimal():
         name="MyGraph",
         collections={"demo": dummy_col},
         functions={"fn_example": dummy_fn},
+        additional_definitions=["Definition 1."]
     )
 
     md = generate_markdown_from_metadata(graph)
@@ -360,6 +361,9 @@ def test_generate_markdown_from_metadata_integration_minimal():
     # Functions content
     assert "## Functions" in md
     assert "### Function: `fn_example`" in md
+    # Definitions content
+    assert "## Additional Definitions" in md
+    assert "**Definition 1**: Definition 1." in md
 
 
 def test_generate_markdown_from_metadata_wraps_exceptions(mocker):
@@ -374,5 +378,5 @@ def test_generate_markdown_from_metadata_wraps_exceptions(mocker):
     )
     with pytest.raises(Exception) as e:
         generate_markdown_from_metadata(graph)
-        
+
     assert "Failed to generate Markdown due to error:" in str(e.value)
